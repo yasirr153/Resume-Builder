@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* Micro animations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+/* Shimmer animation effects for buttons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(30, 41, 59, 0.4) 25%, rgba(51, 65, 85, 0.6) 50%, rgba(30, 41, 59, 0.4) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite linear;
+}
+
+/* Interactive custom styles for Chronos elite template skin */
+.resume-skin-chronos {
+  border-left: 6px solid #a855f7 !important;
+}
+
+.resume-skin-neomural {
+  border-left: 6px solid #f59e0b !important;
+}
+
+.resume-skin-aether {
+  border-left: 6px solid #06b6d4 !important;
+}
+
+/* PRESTIGE CSS PRINT STYLES */
+@media print {
+  /* Hide navbar, workspace left edit form, and preview toolbar */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  header, 
+  nav, 
+  footer,
+  #navbar-container,
+  .print-avoid-sidebar,
+  .lg\:col-span-5,
+  .print-avoid-sidebar *,
+  button,
+  select,
+  input,
+  #resume-watermark {
+    display: none !important;
+  }
+
+  /* Expand preview target content to consume page */
+  .lg\:col-span-12,
+  .lg\:col-span-7,
+  .grid {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  #print-document-target,
+  #print-letter-target {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 100% !important;
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+}
